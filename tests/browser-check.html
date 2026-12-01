@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<!-- ブラウザ上で取り出し処理が動くか確かめる確認ページ（開発用）。結果は #result に書き出される -->
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <script type="importmap">
+    { "imports": { "mediabunny": "../vendor/mediabunny.mjs" } }
+  </script>
+</head>
+<body>
+  <pre id="result">running</pre>
+  <script type="module">
+    import { extractAudio } from '../src/extract.js';
+    import { Input, BufferSource, ALL_FORMATS } from 'mediabunny';
+    const out = document.getElementById('result');
+    try {
+      const lines = [];
+      for (const name of ['sample.mp4', 'sample.mov']) {
+        const blob = await (await fetch(`./fixtures/${name}`)).blob();
+        const bytes = await extractAudio(blob);
+        const input = new Input({ source: new BufferSource(bytes), formats: ALL_FORMATS });
+        const v = (await input.getVideoTracks()).length;
+        const a = (await input.getAudioTracks()).length;
+        const d = (await input.computeDuration()).toFixed(2);
+        lines.push(`${name}: OK video=${v} audio=${a} duration=${d}s size=${bytes.length}`);
+      }
+      out.textContent = lines.join('\n');
+    } catch (e) {
+      out.textContent = 'ERROR: ' + e.message;
+    }
+  </script>
+</body>
+</html>

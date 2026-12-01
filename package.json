@@ -1,0 +1,13 @@
+{
+  "name": "video-to-audio-mobile",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"tests/**/*.test.js\"",
+    "fixtures": "node tests/make-fixtures.js",
+    "vendor": "node scripts/vendor.js"
+  },
+  "devDependencies": {
+    "mediabunny": "1.65.2"
+  }
+}
